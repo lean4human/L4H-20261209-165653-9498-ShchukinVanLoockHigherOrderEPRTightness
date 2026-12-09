@@ -24,6 +24,30 @@
           "value": "对每个阶数和符号，双模态都能使该期望任意接近零，而可分态的期望至少为 n!。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one is allowed, and arbitrarily small positive tolerances are required. The annihilation map gives zero below the order and its threshold occupation is mapped to zero occupation. Creation acts at occupation zero with the usual zero factorial denominator.",
+        "correspondence": {
+          "conclusion": "For those parameters a finite vector has squared norm one and signed output squared norm strictly less than the tolerance.",
+          "correspondence": "On the common finite span the two factors in Eq. (79b) are adjoints because the sign is real. The expectation is the squared norm of the signed output. These finite pure-state witnesses rule out every positive lower bound for the paper’s admissible class, which already has lower bound zero.",
+          "definitions": "Natural pairs index the joint occupation basis. The coefficients form a finite complex map. The operators lower the first mode and raise the second by the stated order, and normSq is the support sum of squared moduli.",
+          "hypotheses": "For each positive natural order, each sign given by equality to one or negative one in the complex scalars, and each strictly positive real tolerance, use the common finite occupation-basis span.",
+          "reviewer": "site-review-WSzq4JiyOyOP7gFFYZi4-gP8hW6Se9UrOk4C7DwqHO4",
+          "scope": "The proposition formalizes the finite-witness version of the tightness clause. The paper supplies all-state nonnegativity. The source also separately asks about Gaussian validity of the separable threshold in Eq. (79a), and its second-order strictness result is a different property from sharpness.",
+          "source_statement": "arXiv:1511.08444v1, §III.B, p. 10, final paragraph before §IV, conjecture clause “the inequality (79b) is tight.” Theorem 5 on p. 9 specifies the nonnegative all-state bound and the operator product."
+        },
+        "dependencies": "Eq. (79b) supplies the all-state lower bound. Orthonormality and the finite-domain adjoint relation give the correspondence with the Lean norm. The target imports Mathlib. The proposed proof cites TrureTuring result at the registered full commit.",
+        "domains": "Both modes have nonnegative integer occupations. The finitely supported complex coefficient space is closed under the four basis actions that occur in Eq. (79b). The tolerance and squared norm are real.",
+        "evidence": {
+          "audit_sha256": "4695f36248845d9f1268bbe4b1371c942a2257f46ffc71e411db1bac45b7ff4a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eb8731b65cbefcf53c88256ad11727995d26f7b12bb69068cba9e0d76531daac"
+        },
+        "nonvacuity": "Both sign choices occur and each positive order and tolerance is allowed. Unit norm excludes the zero input, and the witness must meet the strict bound for the chosen tolerance.",
+        "preparer": "site-publication-d60b7d9f07a99548214ddf37478f342d918a1207",
+        "reviewer": "site-review-WSzq4JiyOyOP7gFFYZi4-gP8hW6Se9UrOk4C7DwqHO4",
+        "source_sha256": "0d425d3e0095a95f6a3217da41965e1fae96ea09a19acf9eebc0562107f210bc",
+        "target_digest": "f6fe755c4807fe7a0bfc97eb478fa7a66b8b18f4a5d7ff32dead0487dabb1b85"
+      },
       "source": {
         "authors": [
           "E. Shchukin",
@@ -35,7 +59,7 @@
         "revision": "d60b7d9f07a99548214ddf37478f342d918a1207",
         "sha256": "0d425d3e0095a95f6a3217da41965e1fae96ea09a19acf9eebc0562107f210bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6fe755c4807fe7a0bfc97eb478fa7a66b8b18f4a5d7ff32dead0487dabb1b85"
     }
   }
