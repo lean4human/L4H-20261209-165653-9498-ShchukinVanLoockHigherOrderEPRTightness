@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "finitely supported state $\\psi=\\sum_{r,s\\ge 0}\\psi_{r,s}\\lvert r,s\\rangle$ with complex coefficients",
+      "id": "occupation-basis-and-finite-support",
+      "lean_fragment": "∃ ψ : ℕ × ℕ →₀ ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The squared norm is $\\|\\psi\\|^2=\\sum_{r,s\\ge 0}|\\psi_{r,s}|^2$.",
+      "id": "squared-norm",
+      "lean_fragment": "noncomputable def HigherOrderEPRFiniteTarget.normSq (ψ : ℕ × ℕ →₀ ℂ) : ℝ :=\n  ψ.sum fun _ z => ‖z‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\hat a^n\\lvert r,s\\rangle =\n\\begin{cases}\n\\sqrt{\\dfrac{r!}{(r-n)!}}\\,\\lvert r-n,s\\rangle & r\\ge n,\\\\\n0 & r<n,\n\\end{cases}",
+      "id": "first-mode-annihilation",
+      "lean_fragment": "noncomputable def HigherOrderEPRFiniteTarget.annihilateA (n : ℕ) :\n    (ℕ × ℕ →₀ ℂ) →ₗ[ℂ] (ℕ × ℕ →₀ ℂ) :=\n  Finsupp.linearCombination ℂ fun p =>\n    if n ≤ p.1 then Finsupp.single (p.1 - n, p.2)\n      (Real.sqrt ((p.1.factorial : ℝ) / (p.1 - n).factorial) : ℂ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\hat b^\\dagger)^n\\lvert r,s\\rangle =\n\\sqrt{\\dfrac{(s+n)!}{s!}}\\,\\lvert r,s+n\\rangle .",
+      "id": "second-mode-creation",
+      "lean_fragment": "noncomputable def HigherOrderEPRFiniteTarget.createB (n : ℕ) :\n    (ℕ × ℕ →₀ ℂ) →ₗ[ℂ] (ℕ × ℕ →₀ ℂ) :=\n  Finsupp.linearCombination ℂ fun p =>\n    Finsupp.single (p.1, p.2 + n)\n      (Real.sqrt (((p.2 + n).factorial : ℝ) / p.2.factorial) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every integer $n\\ge 1$, each $\\sigma\\in\\{1,-1\\}$ and every real $\\varepsilon>0$,",
+      "id": "order-sign-and-tolerance",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∀ σ : ℂ, (σ = 1 ∨ σ = -1) →\n    ∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|\\psi\\|^2=1,\\qquad \\|(\\hat a^n+\\sigma(\\hat b^\\dagger)^n)\\psi\\|^2<\\varepsilon.",
+      "id": "unit-witness-and-strict-approximation",
+      "lean_fragment": "HigherOrderEPRFiniteTarget.normSq ψ = 1 ∧\n        HigherOrderEPRFiniteTarget.normSq\n          (HigherOrderEPRFiniteTarget.annihilateA n ψ +\n            σ • HigherOrderEPRFiniteTarget.createB n ψ) < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d60b7d9f07a99548214ddf37478f342d918a1207",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses sharpness through normalized finite occupation-basis vectors with arbitrarily small squared output. Each witness lies in the common domain of the operators in Eq. (79b).",
+      "credit": "E. Shchukin and P. van Loock posed the tightness clause in 2015. Their paper supplies the lower bound, first- and second-order sharpness, and higher-order finite-factor violations. The fixed TrureTuring result supplies the all-order finite-witness theorem.",
+      "motivation": "Theorem 5 gives zero as the all-state bound and the factorial of the order as the separable bound. Sharpness determines how small the same observable can be at each order and sign.",
+      "statement": "Let $\\lvert r,s\\rangle$ denote the orthonormal occupation basis of two bosonic modes, with $r,s\\ge 0$ integers. On finite linear combinations of these vectors, let $\\hat a$ be the first mode's annihilation operator and $\\hat b^\\dagger$ the second mode's creation operator.\n\nShow that for every integer $n\\ge 1$, each $\\sigma\\in\\{1,-1\\}$ and every real $\\varepsilon>0$, there exists a finitely supported state $\\psi=\\sum_{r,s\\ge 0}\\psi_{r,s}\\lvert r,s\\rangle$ with complex coefficients such that\n$$\n\\|\\psi\\|^2=1,\\qquad \\|(\\hat a^n+\\sigma(\\hat b^\\dagger)^n)\\psi\\|^2<\\varepsilon.\n$$\nOn this finite domain the squared norm on the left of the second relation equals the expectation of $((\\hat a^\\dagger)^n+\\sigma\\hat b^n)(\\hat a^n+\\sigma(\\hat b^\\dagger)^n)$ from Eq. (79b). Thus the zero bound is sharp for each order and sign.",
+      "title": "Shchukin–van Loock conjecture on tightness of the zero higher-order Einstein–Podolsky–Rosen bound"
+    },
+    "zh": {
+      "contribution": "冻结命题用归一化的有限占据数基向量刻画紧性，并要求带符号算符的输出平方范数任意小。这些见证态均位于式 (79b) 各算符的共同定义域。",
+      "credit": "E. Shchukin 与 P. van Loock 于 2015 年提出紧性猜想。论文给出下界、前两阶的紧性及更高阶的有限倍违反。固定版本的 TrureTuring 声明证明所有正整数阶的有限见证命题。",
+      "motivation": "定理 5 给出所有态的零下界和可分态的阶数阶乘下界。紧性决定了每个阶数、每种符号下，同一个期望值可以小到什么程度。",
+      "statement": "设 $\\lvert r,s\\rangle$ 是两个玻色模式的标准正交占据数基，其中 $r,s$ 为非负整数。在这些基向量的有限线性组合上，记第一模式的湮灭算符为 $\\hat a$，第二模式的产生算符为 $\\hat b^\\dagger$。\n\n证明对每个整数 $n\\ge 1$、每个 $\\sigma\\in\\{1,-1\\}$ 和每个实数 $\\varepsilon>0$，都存在复系数的有限支撑态 $\\psi=\\sum_{r,s\\ge 0}\\psi_{r,s}\\lvert r,s\\rangle$，满足\n$$\n\\|\\psi\\|^2=1,\\qquad \\|(\\hat a^n+\\sigma(\\hat b^\\dagger)^n)\\psi\\|^2<\\varepsilon.\n$$\n在这个定义域上，第二式左侧的平方范数等于式 (79b) 中 $((\\hat a^\\dagger)^n+\\sigma\\hat b^n)(\\hat a^n+\\sigma(\\hat b^\\dagger)^n)$ 的期望。因此，对每个阶数和符号，零都是最优下界。",
+      "title": "Shchukin–van Loock 关于高阶爱因斯坦–波多尔斯基–罗森关联零下界紧性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165653-9498-ShchukinVanLoockHigherOrderEPRTightness",
+  "review_scope": {
+    "boundary_cases": "Order one is allowed, and arbitrarily small positive tolerances are required. The annihilation map gives zero below the order and its threshold occupation is mapped to zero occupation. Creation acts at occupation zero with the usual zero factorial denominator.",
+    "correspondence": {
+      "conclusion": "For those parameters a finite vector has squared norm one and signed output squared norm strictly less than the tolerance.",
+      "correspondence": "On the common finite span the two factors in Eq. (79b) are adjoints because the sign is real. The expectation is the squared norm of the signed output. These finite pure-state witnesses rule out every positive lower bound for the paper’s admissible class, which already has lower bound zero.",
+      "definitions": "Natural pairs index the joint occupation basis. The coefficients form a finite complex map. The operators lower the first mode and raise the second by the stated order, and normSq is the support sum of squared moduli.",
+      "hypotheses": "For each positive natural order, each sign given by equality to one or negative one in the complex scalars, and each strictly positive real tolerance, use the common finite occupation-basis span.",
+      "reviewer": "site-review-WSzq4JiyOyOP7gFFYZi4-gP8hW6Se9UrOk4C7DwqHO4",
+      "scope": "The proposition formalizes the finite-witness version of the tightness clause. The paper supplies all-state nonnegativity. The source also separately asks about Gaussian validity of the separable threshold in Eq. (79a), and its second-order strictness result is a different property from sharpness.",
+      "source_statement": "arXiv:1511.08444v1, §III.B, p. 10, final paragraph before §IV, conjecture clause “the inequality (79b) is tight.” Theorem 5 on p. 9 specifies the nonnegative all-state bound and the operator product."
+    },
+    "dependencies": "Eq. (79b) supplies the all-state lower bound. Orthonormality and the finite-domain adjoint relation give the correspondence with the Lean norm. The target imports Mathlib. The proposed proof cites TrureTuring result at the registered full commit.",
+    "domains": "Both modes have nonnegative integer occupations. The finitely supported complex coefficient space is closed under the four basis actions that occur in Eq. (79b). The tolerance and squared norm are real.",
+    "nonvacuity": "Both sign choices occur and each positive order and tolerance is allowed. Unit norm excludes the zero input, and the witness must meet the strict bound for the chosen tolerance.",
+    "preparer": "site-publication-d60b7d9f07a99548214ddf37478f342d918a1207",
+    "reviewer": "site-review-WSzq4JiyOyOP7gFFYZi4-gP8hW6Se9UrOk4C7DwqHO4",
+    "source_sha256": "0d425d3e0095a95f6a3217da41965e1fae96ea09a19acf9eebc0562107f210bc",
+    "target_digest": "f6fe755c4807fe7a0bfc97eb478fa7a66b8b18f4a5d7ff32dead0487dabb1b85"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "E. Shchukin",
+      "P. van Loock"
+    ],
+    "locator": "§III.B, “Approach two,” p. 10, final paragraph before §IV, tightness clause of the conjecture. Theorem 5, Eq. (79b), is on p. 9.",
+    "path": "README.md",
+    "prior_credit": "Shchukin and van Loock prove the lower bound in Theorem 5. Their first-order squeezed-vacuum example follows from Eqs. (52) and (68), and their second-order tightness proof is Theorem 3 and Eq. (77). At higher orders their explicit family shows violation of the separable threshold by a factor of at least four in the limit, in Eqs. (80)–(84).",
+    "revision": "d60b7d9f07a99548214ddf37478f342d918a1207",
+    "sha256": "0d425d3e0095a95f6a3217da41965e1fae96ea09a19acf9eebc0562107f210bc"
+  },
+  "source_digest": "0d425d3e0095a95f6a3217da41965e1fae96ea09a19acf9eebc0562107f210bc",
+  "sources": {
+    "README.md": {
+      "sha256": "0d425d3e0095a95f6a3217da41965e1fae96ea09a19acf9eebc0562107f210bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- The finite occupation-basis definitions follow TrureTuring,\n   D5/S3/Quantum/FockSpace/HigherOrderEPRTightness.lean at\n   0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. -/\n\n/-- Squared Hilbert norm in the two-mode occupation basis. -/\nnoncomputable def HigherOrderEPRFiniteTarget.normSq (ψ : ℕ × ℕ →₀ ℂ) : ℝ :=\n  ψ.sum fun _ z => ‖z‖ ^ 2\n\n/-- The power of the annihilation operator of the first mode. -/\nnoncomputable def HigherOrderEPRFiniteTarget.annihilateA (n : ℕ) :\n    (ℕ × ℕ →₀ ℂ) →ₗ[ℂ] (ℕ × ℕ →₀ ℂ) :=\n  Finsupp.linearCombination ℂ fun p =>\n    if n ≤ p.1 then Finsupp.single (p.1 - n, p.2)\n      (Real.sqrt ((p.1.factorial : ℝ) / (p.1 - n).factorial) : ℂ) else 0\n\n/-- The power of the creation operator of the second mode. -/\nnoncomputable def HigherOrderEPRFiniteTarget.createB (n : ℕ) :\n    (ℕ × ℕ →₀ ℂ) →ₗ[ℂ] (ℕ × ℕ →₀ ℂ) :=\n  Finsupp.linearCombination ℂ fun p =>\n    Finsupp.single (p.1, p.2 + n)\n      (Real.sqrt (((p.2 + n).factorial : ℝ) / p.2.factorial) : ℂ)\n\n/-- The zero bound is tight for either sign and every positive order. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ σ : ℂ, (σ = 1 ∨ σ = -1) →\n    ∀ ε : ℝ, 0 < ε → ∃ ψ : ℕ × ℕ →₀ ℂ,\n      HigherOrderEPRFiniteTarget.normSq ψ = 1 ∧\n        HigherOrderEPRFiniteTarget.normSq\n          (HigherOrderEPRFiniteTarget.annihilateA n ψ +\n            σ • HigherOrderEPRFiniteTarget.createB n ψ) < ε\n",
+    "state": "preparing",
+    "target_digest": "f6fe755c4807fe7a0bfc97eb478fa7a66b8b18f4a5d7ff32dead0487dabb1b85"
+  },
+  "target_id": "proposition"
+}
