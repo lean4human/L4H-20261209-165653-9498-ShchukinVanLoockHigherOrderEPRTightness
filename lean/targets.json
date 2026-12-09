@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165653-9498-ShchukinVanLoockHigherOrderEPRTightness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\lvert r,s\\rangle$ denote the orthonormal occupation basis of two bosonic modes, with $r,s\\ge 0$ integers. On finite linear combinations of these vectors, let $\\hat a$ be the first mode's annihilation operator and $\\hat b^\\dagger$ the second mode's creation operator.\n\nShow that for every integer $n\\ge 1$, each $\\sigma\\in\\{1,-1\\}$ and every real $\\varepsilon>0$, there exists a finitely supported state $\\psi=\\sum_{r,s\\ge 0}\\psi_{r,s}\\lvert r,s\\rangle$ with complex coefficients such that\n$$\n\\|\\psi\\|^2=1,\\qquad \\|(\\hat a^n+\\sigma(\\hat b^\\dagger)^n)\\psi\\|^2<\\varepsilon.\n$$\nOn this finite domain the squared norm on the left of the second relation equals the expectation of $((\\hat a^\\dagger)^n+\\sigma\\hat b^n)(\\hat a^n+\\sigma(\\hat b^\\dagger)^n)$ from Eq. (79b). Thus the zero bound is sharp for each order and sign.",
+          "title": "Shchukin–van Loock conjecture on tightness of the zero higher-order Einstein–Podolsky–Rosen bound",
+          "value": "At each order and for either sign, two-mode states can make the expectation arbitrarily small, while separable states obey the threshold n!."
+        },
+        "zh": {
+          "statement": "设 $\\lvert r,s\\rangle$ 是两个玻色模式的标准正交占据数基，其中 $r,s$ 为非负整数。在这些基向量的有限线性组合上，记第一模式的湮灭算符为 $\\hat a$，第二模式的产生算符为 $\\hat b^\\dagger$。\n\n证明对每个整数 $n\\ge 1$、每个 $\\sigma\\in\\{1,-1\\}$ 和每个实数 $\\varepsilon>0$，都存在复系数的有限支撑态 $\\psi=\\sum_{r,s\\ge 0}\\psi_{r,s}\\lvert r,s\\rangle$，满足\n$$\n\\|\\psi\\|^2=1,\\qquad \\|(\\hat a^n+\\sigma(\\hat b^\\dagger)^n)\\psi\\|^2<\\varepsilon.\n$$\n在这个定义域上，第二式左侧的平方范数等于式 (79b) 中 $((\\hat a^\\dagger)^n+\\sigma\\hat b^n)(\\hat a^n+\\sigma(\\hat b^\\dagger)^n)$ 的期望。因此，对每个阶数和符号，零都是最优下界。",
+          "title": "Shchukin–van Loock 关于高阶爱因斯坦–波多尔斯基–罗森关联零下界紧性的猜想",
+          "value": "对每个阶数和符号，双模态都能使该期望任意接近零，而可分态的期望至少为 n!。"
+        }
+      },
+      "source": {
+        "authors": [
+          "E. Shchukin",
+          "P. van Loock"
+        ],
+        "locator": "§III.B, “Approach two,” p. 10, final paragraph before §IV, tightness clause of the conjecture. Theorem 5, Eq. (79b), is on p. 9.",
+        "path": "README.md",
+        "prior_credit": "Shchukin and van Loock prove the lower bound in Theorem 5. Their first-order squeezed-vacuum example follows from Eqs. (52) and (68), and their second-order tightness proof is Theorem 3 and Eq. (77). At higher orders their explicit family shows violation of the separable threshold by a factor of at least four in the limit, in Eqs. (80)–(84).",
+        "revision": "d60b7d9f07a99548214ddf37478f342d918a1207",
+        "sha256": "0d425d3e0095a95f6a3217da41965e1fae96ea09a19acf9eebc0562107f210bc"
+      },
+      "state": "preparing",
+      "target_digest": "f6fe755c4807fe7a0bfc97eb478fa7a66b8b18f4a5d7ff32dead0487dabb1b85"
+    }
+  }
 }
