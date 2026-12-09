@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each mode may have zero occupation. The type also contains the zero vector, which the separate unit norm condition excludes.",
+      "clause": "occupation-basis-and-finite-support",
+      "conclusion": "The witness is a finite complex combination of the joint occupation basis kets indexed by (r,s).",
+      "definitions": "A map from two natural occupations to complex amplitudes is a two-mode vector, and Finsupp enforces finite support.",
+      "dependencies": "The orthonormal occupation-basis interpretation identifies a finitely supported coefficient map with a finite sum of kets.",
+      "hypotheses": "The occupation labels are nonnegative integers. Amplitudes are complex as specified by the frozen manuscript.",
+      "nonvacuity": "A single nonzero coefficient at (0,0) gives an element of the vector type and already has unit norm if the coefficient is one.",
+      "quantifiers": "The existential comes after the order, sign and tolerance, so the vector may depend on all three.",
+      "scope_and_credit": "The finite witness class realizes the archive’s formulation of the authors’ tightness clause inside the two-mode state space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty support has sum zero. Zero coefficients can be omitted without changing the squared norm.",
+      "clause": "squared-norm",
+      "conclusion": "Lean produces a real sum of squares, used with equality to one for the state and a strict upper bound for the output.",
+      "definitions": "Orthonormality identifies the squared Hilbert norm with the sum of squared complex moduli. Finsupp.sum sums over support.",
+      "dependencies": "The argument uses the orthonormal occupation basis and the standard complex modulus and real square in Mathlib.",
+      "hypotheses": "Coefficients outside the finite support are zero. This makes the sum over all pairs equal to the sum over the support.",
+      "nonvacuity": "A single coefficient equal to one has squared norm one and witnesses that the normalization constraint can be met.",
+      "quantifiers": "The definition applies to every finite vector, including any signed operator output in the conclusion.",
+      "scope_and_credit": "The frozen norm agrees with the occupation-basis convention used in the paper and with lines 24–26 of the fixed upstream file.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r below n the result is zero. At r equal to n the first occupation becomes zero and the denominator is 0 factorial.",
+      "clause": "first-mode-annihilation",
+      "conclusion": "The guarded Finsupp.single update and complex linear extension implement the displayed action of the first-mode annihilator power.",
+      "definitions": "The first mode is lowered by n and weighted by the square root of the descending factorial ratio. The second mode stays fixed.",
+      "dependencies": "The one-step bosonic lowering coefficient is the square root of the current first occupation. Iteration gives the displayed ratio.",
+      "hypotheses": "The nonzero branch requires r at least n. This ensures natural subtraction is the actual occupation difference and factorials are defined.",
+      "nonvacuity": "At each positive order the ket with occupations (n,0) has a nonzero image because n factorial is positive.",
+      "quantifiers": "For each order the definition specifies the action on every pair of occupations and extends it to every finite vector.",
+      "scope_and_credit": "The operator is the finite-basis restriction of the first-mode power in Eq. (79b) and agrees with upstream lines 28–32.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s equal to zero the denominator is 0 factorial, equal to one. The creation formula also applies at that boundary.",
+      "clause": "second-mode-creation",
+      "conclusion": "Lean places the output at (r,s+n) and uses the coefficient square root of (s+n) factorial divided by s factorial.",
+      "definitions": "The first occupation remains r. The second increases by n with the square root of the ascending factorial ratio as coefficient.",
+      "dependencies": "The one-step bosonic raising coefficient is the square root of one plus the current second occupation. Iteration yields the ratio.",
+      "hypotheses": "Both occupations are natural numbers. Every factorial in the denominator is a positive integer before coercion to the reals.",
+      "nonvacuity": "The two-mode vacuum maps to the ket at (0,n) with nonzero coefficient for every positive order.",
+      "quantifiers": "For each order the action is specified for all nonnegative r and s and extended by complex linearity to each finite vector.",
+      "scope_and_credit": "The operator is the finite-basis restriction of the second-mode creation power in Eq. (79b) and agrees with upstream lines 34–38.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one is included. Order zero and zero tolerance lie outside the hypotheses. Both choices of sign are included independently.",
+      "clause": "order-sign-and-tolerance",
+      "conclusion": "For every permitted order, sign and tolerance, the next part of the target requires a witness for those parameters.",
+      "definitions": "Positive integers are represented by naturals with 1 ≤ n. The complex scalar encoding is restricted by an equality disjunction to the two real signs.",
+      "dependencies": "Theorem 5 specifies every positive integer and repeated paired signs. The final paragraph of §III.B supplies the tightness question.",
+      "hypotheses": "The order is at least one, the sign is plus or minus one, and the real tolerance is greater than zero.",
+      "nonvacuity": "The order one, either sign and the tolerance one satisfy the hypotheses. Lean requires a witness also for arbitrarily small positive tolerances.",
+      "quantifiers": "The three universal binders range over positive orders, both allowed signs and every strictly positive real tolerance, before the witness.",
+      "scope_and_credit": "The paper proves first- and second-order sharpness by its own examples. The fixed upstream claim covers all positive orders and both signs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arbitrarily small positive tolerances are included. The obligation is approximation, with equality to zero unnecessary for the infimum.",
+      "clause": "unit-witness-and-strict-approximation",
+      "conclusion": "The input squared norm equals one and the output squared norm is strictly below epsilon. Together with the lower bound, this expresses an infimum of zero.",
+      "definitions": "The output adds the lowered vector and the raised vector scaled by the chosen sign. The target then takes its squared norm.",
+      "dependencies": "On the finite span the left factor of (79b) is the adjoint of the right factor because the allowed signs are real. Consequently the expectation is the squared norm.",
+      "hypotheses": "The unit norm requires a nonzero input. The common finite occupation-basis span is preserved by both operators and their basis adjoints.",
+      "nonvacuity": "Unit norm rules out using the zero input to satisfy every tolerance. Existence of a unit state meeting the tolerance is the substantive conclusion.",
+      "quantifiers": "One finite vector must satisfy both conjuncts for each fixed permitted order, sign and tolerance.",
+      "scope_and_credit": "Theorem 5 supplies nonnegativity for all admissible states. The upstream result supplies the finite witnesses. The manuscript supplies the Hilbert-space interpretation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eb8731b65cbefcf53c88256ad11727995d26f7b12bb69068cba9e0d76531daac",
+  "repository": "lean4human/L4H-20261209-165653-9498-ShchukinVanLoockHigherOrderEPRTightness",
+  "reviewer_operation": "site-review-WSzq4JiyOyOP7gFFYZi4-gP8hW6Se9UrOk4C7DwqHO4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of §III.B presents separable-threshold validity for Gaussian states and tightness of the zero bound as separately answerable clauses. The frozen manuscript selects the tightness clause of Eq. (79b), and all its obligations are anchored here: the finite two-mode coefficient space, squared norm, both linear operator powers, order and sign restrictions, positive tolerance, unit normalization and strict approximation. Theorem 5 supplies the lower bound. On the invariant finite span, the operator product in the paper is the adjoint times the signed operator, giving exactly the squared norm in the target. Since these finite normalized vectors are admissible pure states, the approximation proves the asserted infimum for the full admissible state class. This passage from finite vectors to the physical expectation is a mathematical interpretation of the target, while the Lean declaration quantifies over the finite witnesses.",
+  "source_digest": "0d425d3e0095a95f6a3217da41965e1fae96ea09a19acf9eebc0562107f210bc",
+  "target_id": "proposition"
+}
